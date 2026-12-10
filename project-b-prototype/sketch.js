@@ -1,16 +1,14 @@
 
 
 // layout settings 
-let w = 900;
-let h = 700;
 
-let paperWidth = 500;
-let paperHeight = 360;
-let paperX = (w - paperWidth) / 2;
-let paperY = h - paperHeight - 35;
+let paperWidth; 
+let paperHeight; 
+let paperX;
+let paperY; 
 
-let spiralX = w/2; // center of the spiral 
-let spiralY = 250;
+let spiralX;// center of the spiral 
+let spiralY;
 
 //spiral settings
 let startR = 30; // 1st distance from the center of the spiral
@@ -57,7 +55,7 @@ let oldX = 0;
 let oldY = 0;
 
 let splitNum = 20;
-let diff = 5; //
+let diff = 5; 
 
 let isBrushActive = false; 
 let lostFrames = 0; 
@@ -154,7 +152,16 @@ class FloatingWord {
 
 async function setup() {
 
-  createCanvas(w, h); //webcam
+  createCanvas(windowWidth, windowHeight); //main canvas 
+
+paperWidth = width/2;
+paperHeight = height/2;
+paperX = (width - paperWidth) / 2;
+paperY = (height - paperHeight)/2;
+
+spiralX = width/2; // center of the spiral 
+spiralY = height/2;
+
   inkLayer = createGraphics(paperWidth, paperHeight); //!! vs code recommendation
   // createGraphics creates a blank, transparent second canvas inside my code so that 
   currentPrompt = random(prompts);
@@ -165,7 +172,7 @@ async function setup() {
   video.size(640, 480);
   video.hide();
 
-  //bgImg = await loadImage('background1.jpeg');
+  bgImg = await loadImage('background.jpg/background1.jpeg');
 
   handPose = await ml5.handPose();
 
@@ -174,8 +181,8 @@ async function setup() {
 
 function draw() {
 
-  //image(bgImg, 0, 0, w, h);
-  background(245); 
+  image(bgImg, 0, 0, windowWidth, windowHeight);
+  //background(245); 
   noStroke();
 
   spin += 0.004;
@@ -207,7 +214,7 @@ function drawPrompt() {
   textSize(150);
   fill(30,25,20);
 
-  text(currentPrompt, w/2, 130); //! misspelled word 
+  text(currentPrompt, width/2, height * 0.1); //! misspelled word 
 
   textSize(12);
   text('pinch to write  |  SPACE to release', width/2, paperY-14);
@@ -289,7 +296,7 @@ if (isDrawing) {
 } //! 
 
 function detachWord() {
-  // ever word is copied and pushed into the spiral 
+  //pushes the old words outward
   for (let i=0; i<words.length; i++) {
     words[i].targetRadius += step*copies;
   }
