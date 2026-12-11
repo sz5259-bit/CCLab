@@ -11,13 +11,13 @@ let spiralX;// center of the spiral
 let spiralY;
 
 //spiral settings
-let startR = 30; // 1st distance from the center of the spiral
-let maxR = 900; // max dist from center; words will be removed if they go beyond this distance
+let startR; // 1st distance from the center of the spiral
+let maxR; // max dist from center; words will be removed if they go beyond this distance
 let spin = 0; 
-let twist = 0.03;
+let twist = 0.05;
 
-let step = 10; //how far a word moves out when a new one's added
-let copies = 6;
+let step = 8; //how far a word moves out when a new one's added
+let copies = 10;
 
 //
 let video;
@@ -154,13 +154,16 @@ async function setup() {
 
   createCanvas(windowWidth, windowHeight); //main canvas 
 
-paperWidth = width/2;
-paperHeight = height/2;
+paperWidth = width * 0.5;
+paperHeight = height * 0.5;
 paperX = (width - paperWidth) / 2;
 paperY = (height - paperHeight)/2;
 
 spiralX = width/2; // center of the spiral 
 spiralY = height/2;
+
+startR = paperWidth * 0.3;
+maxR = max(width, height);
 
   inkLayer = createGraphics(paperWidth, paperHeight); //!! vs code recommendation
   // createGraphics creates a blank, transparent second canvas inside my code so that 
@@ -172,7 +175,7 @@ spiralY = height/2;
   video.size(640, 480);
   video.hide();
 
-  bgImg = await loadImage('background.jpg/background1.jpeg');
+  bgImg = await loadImage('background.jpg/background2.jpeg'); 
 
   handPose = await ml5.handPose();
 
@@ -215,9 +218,6 @@ function drawPrompt() {
   fill(30,25,20);
 
   text(currentPrompt, width/2, height * 0.1); //! misspelled word 
-
-  textSize(12);
-  text('pinch to write  |  SPACE to release', width/2, paperY-14);
 }
 
 function showHands() { 
