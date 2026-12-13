@@ -121,7 +121,6 @@ class FloatingWord {
   }
 
    update() {
-    this.targetRadius += 0.1;
     this.radius = lerp (this.radius, this.targetRadius, 0.04);
    }
 
